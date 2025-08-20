@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Login – Carbono Zero Empresas</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #1e293b;
+      --muted: #94a3b8;
+      --accent: #22c55e;
+      --danger: #ef4444;
+      --text: #f1f5f9;
+      --soft: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(to bottom right, #0b1120, #1e293b);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .login-box {
+      background-color: var(--card);
+      padding: 40px 30px;
+      border-radius: 16px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+      width: 360px;
+      text-align: center;
+    }
+
+    .login-box .title {
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .login-box .subtitle {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .login-box h1 {
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 24px;
+      color: var(--text);
+    }
+
+    .input-group {
+      position: relative;
+      margin-bottom: 20px;
+    }
+
+    .input-group svg {
+      position: absolute;
+      top: 50%;
+      left: 12px;
+      transform: translateY(-50%);
+      fill: var(--muted);
+      width: 18px;
+      height: 18px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 10px 12px 10px 38px;
+      border: 1px solid var(--soft);
+      background-color: var(--soft);
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 15px;
+      transition: border 0.3s, background-color 0.3s;
+    }
+
+    .input-group input:focus {
+      outline: none;
+      border-color: var(--accent);
+      background-color: #2d3d56;
+    }
+
+    .input-group input::placeholder {
+      color: var(--muted);
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--bg);
+      background-color: var(--accent);
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: #16a34a;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-box">
+    <div class="title">Carbono Zero</div>
+    <h1>Login</h1>
+
+    <div class="input-group">
+      <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.5-1.8 4.5-4.5S14.7 3 12 3 7.5 4.8 7.5 7.5 9.3 12 12 12zm0 2.25c-3 0-9 1.5-9 4.5V21h18v-2.25c0-3-6-4.5-9-4.5z"/></svg>
+      <input type="text" id="name" placeholder="Nome">
+    </div>
+
+    <div class="input-group">
+      <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      <input type="email" id="email" placeholder="Email">
+    </div>
+
+    <button id="btnLogin">Entrar</button>
+    <p class="subtitle">Site corporativo para o monitoramento da intensidade de carbono e cálculo de emissões por registros.</p>
+  </div>
+
+  <script>
+    document.getElementById('btnLogin').addEventListener('click', function () {
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+
+      if (!name || !email) {
+        alert('Por favor, preencha o nome e o email.');
+        return;
+      }
+
+      window.location.href = "http://localhost:8080/carbono-zero-empresas/";
+    });
+  </script>
+</body>
+</html>
